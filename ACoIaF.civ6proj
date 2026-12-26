@@ -1,0 +1,3583 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Default" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Default</Configuration>
+    <Name>ACoIaF V1.2.0</Name>
+    <Guid>b84cbdef-4592-4edc-86b2-f64f7ca5f119</Guid>
+    <ProjectGuid>5fdd8c65-2133-4733-bbd9-b8ed35a696f4</ProjectGuid>
+    <ModVersion>1</ModVersion>
+    <Teaser>This mod is an attempt for a full steam workshop fix and new branch of Decamatus's mod for A Civ of Ice and Fire V1.1.0</Teaser>
+    <Description>This mod is an attempt for a full steam workshop fix and new branch of Decamatus's mod for A Civ of Ice and Fire V1.1.0
+
+Workaround solutions exist for Decamatus's exisitng branch. 
+This new branch is aimed to restore the mod's usability via steam workshop, and to begin adding new features and finish installing intended features not completed in version 1.1.0. The prime example is the Night King's ability to create an undead dragon unit. Base ruleset untested.
+
+Any further changes will be noted in the changelogs. 
+
+The unit assets, majority of the XML and lua coding are made by Decamatus.
+
+I am responsible for the newly added prepop maps, reference maps, new Night King units, and subsequent updates.
+
+---------------------------------------------------------------------------------------------------------
+
+This mod aims to bring the world of George R. R. Martin's A Song of Ice and Fire to life in the game Civilization VI.
+
+New Rulesets:
+
+- ACoIaF Ruleset
+- ACoIaF GS Ruleset
+
+New Scenarios:
+
+- War of the Five Kings, pick one of the five leaders vying for control of Westeros following the death of Robert Baratheon in this timed King of the Hill themed scenario
+
+New Leaders:
+
+- Eddard Stark and Jon Snow representing House Stark
+- Roose Bolton representing House Bolton
+- Tywin Lannister and Cersei Lannister representing House Lannister
+- Stannis Baratheon, Robert Baratheon, and Renly Baratheon representing House Baratheon
+- Olenna Tyrell representing House Tyrell
+- Balon Greyjoy and Euron Greyjoy representing House Greyjoy
+- Doran Martell representing House Martell
+- Daenerys Targaryen representing House Targaryen
+- Jon Arryn and Petyr Baelish representing House Arryn
+- Edmure Tully representing House Tully
+- Khal Drogo representing the Dothraki
+- Mance Rayder representing the Freefolk
+- The Nightking representing the White Walkers (Requires ACoIaF GS Mod)
+
+New City-States:
+
+- Westeros City-States: House Bolton, House Mormont, House Frey, House Dayne, House Hightower, House Redwyne, House Reyne, House Royce, House Hoare, and The Night's Watch
+- Free Cities of Essos: Braavos, Lorath, Lys, Myr, Norvos, Pentos, Qohor, Tyrosh, and Volantis
+- Essos City States: Qarth, Saath, Sallosh, Mardosh, Old and New Ghis, Faros, Ibben, Lhazar, Mantarys, and Tolos
+
+New Maps:
+
+- Westeros
+- Westeros and Essos
+- Prepopulated Gathering Storm Multiplayer Maps of Westeros
+
+New Religions:
+
+- The Old Gods, The Faith of the Seven, The Drowned God, Rh'llor, The Many Faced God, and Vezhof
+
+New Wonders:
+
+- Titan of Braavos, Casterly Rock, The Eyrie, The Citadel, The Great Pyramid, the Sept of Baelor, the Red Keep, and more
+
+A Song of Ice and Fire is owned by George R. R. Martin and Game of Thrones is owned by HBO, I am just a fan creating a mod pack for a game I love.
+
+Known Compatability Issues:
+
+- Issues loading the WotFK scenario with the ACoIaF GS addon enabled, it's best to disable all mods, enable only the base ACoIaF mod then try loading the scenario if you run into issues
+- Not compatabile with Pouakai's Gold Resource mod. We both use the texture file from the Australia DLC and it causes a conflict because they have the same name in game</Description>
+    <Authors>RustableDoor</Authors>
+    <SpecialThanks>Decamatus</SpecialThanks>
+    <AffectsSavedGames>true</AffectsSavedGames>
+    <SupportsSinglePlayer>true</SupportsSinglePlayer>
+    <SupportsMultiplayer>true</SupportsMultiplayer>
+    <SupportsHotSeat>true</SupportsHotSeat>
+    <CompatibleVersions>1.2,2.0</CompatibleVersions>
+    <AssemblyName>ACoIaF</AssemblyName>
+    <RootNamespace>ACoIaF</RootNamespace>
+    <FrontEndActionData><![CDATA[<FrontEndActions><UpdateDatabase id="NewAction" /></FrontEndActions>]]></FrontEndActionData>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Default' ">
+    <OutputPath>.</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Folder Include="AddOns\ACoIaF - Gathering Storm" />
+    <Folder Include="AddOns\ACoIaF - Gathering Storm\ArtDefs" />
+    <Folder Include="AddOns\ACoIaF - Gathering Storm\Data" />
+    <Folder Include="AddOns\ACoIaF - Gathering Storm\Maps" />
+    <Folder Include="AddOns\ACoIaF - Gathering Storm\UI" />
+    <Folder Include="AddOns\ACoIaF - Gathering Storm\Scripts" />
+    <Folder Include="AddOns\ACoIaF - Gathering Storm\UI\CityBanners" />
+    <Folder Include="AddOns\ACoIaF - Gathering Storm\UI\Loaders" />
+    <Folder Include="AddOns\ACoIaF - Gathering Storm\UI\Replacements" />
+    <Folder Include="Maps" />
+    <Folder Include="AddOns" />
+    <Folder Include="ArtDefs" />
+    <Folder Include="Data" />
+    <Folder Include="Materials" />
+    <Folder Include="Platforms\MacOS" />
+    <Folder Include="Platforms\MacOS\BLPs" />
+    <Folder Include="Platforms\MacOS\BLPs\landmarks" />
+    <Folder Include="Platforms\MacOS\BLPs\units" />
+    <Folder Include="Platforms\MacOS\BLPs\UI" />
+    <Folder Include="Platforms\MacOS\BLPs\terrain" />
+    <Folder Include="Platforms\MacOS\BLPs\SHARED_DATA" />
+    <Folder Include="Platforms\Windows" />
+    <Folder Include="Platforms\Windows\BLPs" />
+    <Folder Include="Platforms\Windows\BLPs\landmarks" />
+    <Folder Include="Platforms\Windows\BLPs\units" />
+    <Folder Include="Platforms\Windows\BLPs\UI" />
+    <Folder Include="Platforms\Windows\BLPs\terrain" />
+    <Folder Include="Platforms\Windows\BLPs\SHARED_DATA" />
+    <Folder Include="Scenarios\WotFK" />
+    <Folder Include="Scenarios\WotFK\Data" />
+    <Folder Include="Scenarios\WotFK\Maps" />
+    <Folder Include="Scenarios\WotFK\UI" />
+    <Folder Include="Scenarios\WotFK\Scripts" />
+    <Folder Include="UI" />
+    <Folder Include="Scripts" />
+    <Folder Include="Scenarios" />
+    <Folder Include="Platforms" />
+    <Folder Include="UI\Replacements" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ACoIaF.dep">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ACoIaF.modinfo">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\ACoIaF - Gathering Storm.modinfo">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\ArtDefs\StrategicView.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\ACoIaF_GS_Buildings.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\ACoIaF_GS_Civics.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\ACoIaF_GS_Civilizations.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\ACoIaF_GS_Config.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\ACoIaF_GS_ConfigText.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\ACoIaF_GS_DiplomaticActions.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\ACoIaF_GS_Districts.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\ACoIaF_GS_Governments.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\ACoIaF_GS_Governors.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\ACoIaF_GS_Icons.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\ACoIaF_GS_Improvements.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\ACoIaF_GS_Leaders.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\ACoIaF_GS_NamedPlaces.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\ACoIaF_GS_PlayerColors.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\ACoIaF_GS_Policies.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\ACoIaF_GS_RemoveData.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\ACoIaF_GS_Technologies.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\ACoIaF_GS_Units.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Data\WW_GS_GameplayData.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Maps\GSWesterosEssosHuge.Civ6Map">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Maps\GSWesterosStandard.Civ6Map">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Maps\Westeros Huge Prepop ACIFGS Multi.Civ6Map">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Maps\Westeros Huge Prepop ACIFGS Renly Multi.Civ6Map">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Maps\Westeros Standard Prepop Multi.Civ6Map">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\Scripts\ACoIaF_WhiteWalkers.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\UI\CityBanners\CityBannerManager.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\UI\Loaders\TechTreeIconLoader_GovernorSlot.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\UI\Replacements\CityStates.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\UI\Replacements\CityStates.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\UI\Replacements\TopPanel.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\UI\Replacements\TopPanel.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="AddOns\ACoIaF - Gathering Storm\UI\Replacements\TopPanel_Expansion2.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ArtDefs\Buildings.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ArtDefs\Civilizations.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ArtDefs\Cultures.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ArtDefs\Districts.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ArtDefs\FallbackLeaders.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ArtDefs\Features.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ArtDefs\Improvements.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ArtDefs\Landmarks.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ArtDefs\Leaders.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ArtDefs\Resources.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ArtDefs\StrategicView.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ArtDefs\TerrainStyle.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ArtDefs\Units.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ArtDefs\Units_Great_People.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ArtDefs\Unit_Bins.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ArtDefs\UserInterface.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ArtDefs\VFX.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="ArtDefs\WonderMovie.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Agendas.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Buildings.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Civics.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_CivilizationInfo.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Civilizations.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Config.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_ConfigText.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_DiplomaticActions.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Districts.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Governments.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_GreatPeople.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Icons.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Improvements.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Leaders.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Maps.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Modifiers.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_PlayerColors.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Policies.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Projects.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Religions.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_RemoveData.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Resources.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Technologies.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Text.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_UnitCommands.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_Units.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\ACoIaF_WMDs.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Data\WW_GameplayData.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Maps\WesterosEssosHuge.Civ6Map">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Maps\WesterosHuge.Civ6Map">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Maps\WesterosStandard.Civ6Map">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Materials\NWON_Isle_O_Faces_Trees.mtl">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\landmarks\hero_buildings.blp">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\LeaderFallbacks.blp">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Archer_BraceA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Archer_BraceB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Archer_BraceC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Archer_BraceD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Archer_CombatIdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Archer_DuckAndStepBackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Archer_FireArrowStraightA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Archer_FireArrowThenSwingBowA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Archer_HeroFireArrowAndCelebrateA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Archer_SpawnA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Archer_StandingIdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Archer_StandingIdleB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Archer_StandingIdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Archer_StandingIdleD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_ballista_static_anim">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_AttackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_DeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_DeathFromHeroAttackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_DodgeA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_HeroAttackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_IdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_IdleB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_IdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_IdleCombatA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_IdleCombatB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_IdleCombatC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_IdleCombatD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_IdleD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_React">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_ReactRangedA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_ReactRangedB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_ReactRangedC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_ReactRangedD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_RunA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_RunStopA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_RunStopB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_RunStopC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_RunStopD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Berzerker_Spawn">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_CavalryHorse_ReactA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_CavalryHorse_SpawnA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Cavalry_ReactA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Cavalry_SpawnA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Cavalry_Victory">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_dragon_die_anim">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_dragon_fight_anim">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_dragon_fly_anim">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_dragon_hurt_anim">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_dragon_idle_anim">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_dragon_landing_anim">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Galley_AttackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Galley_AttackArrowsA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Galley_DeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Galley_IdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Galley_RunA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Galley_RunStopA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Horseman_BipedalDeathMeleeA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Horse_JoustDeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Horse_JoustDefendA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Horse_TurnLeftA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Horse_TurnRightA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Impr_HeroDeath">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Infantry_DeathB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_KnightMounted_RunFwdB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Knight_CombatIdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Knight_IdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Knight_IdleD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Knight_JoustDeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Knight_JoustDefendA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Knight_ReactRangedA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Knight_ReactRangedB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Knight_RunStopC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Knight_RunStopD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Missionary_Attack">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Missionary_Backward">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Missionary_Death">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Missionary_Forward">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Missionary_IdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Missionary_IdleB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Missionary_IdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Missionary_IdleD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Missionary_Run">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Missionary_Run_Stop">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Pikeman_DeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Pikeman_DeathB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Quadrireme_Attack_L">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Quadrireme_Attack_R">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Quadrireme_Death">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Quadrireme_IdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Quadrireme_RunA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Quadrireme_RunStopA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Redcoat_DeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Redcoat_HeroicA_Death">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_SakaHorseArcher_RunFwdB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Saka_HorseArcher_AttackLeftA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Saka_HorseArcher_AttackRightA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Saka_HorseArcher_BraceA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Saka_HorseArcher_DefendFrontA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Saka_HorseArcher_IdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Saka_HorseArcher_ReactA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Saka_HorseArcher_RunStopC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Saka_Horse_ArcherAttackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_AttackD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_AttackE">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_BraceA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_BraceB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_BraceC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_DeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_DeathB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_DodgeBack">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_Duck">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_FortifyA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_FortifyB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_FortifyC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_FortifyD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_IdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_IdleB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_IdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_IdleD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_Jog">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_Run">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_RunStopA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_RunStopB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_RunStopC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_RunStopD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Scout_StrafeBackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_Attack">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_Backward">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_BraceA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_BraceB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_BraceC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_Combat_Run">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_DeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_Defend">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_Dodge">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_Forward">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_Hero">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_IdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_IdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_IdleD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_Idle_CombatA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_Idle_CombatB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_Idle_CombatC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_Idle_CombatD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_React">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_Run">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_Spawn">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Slinger_Victory">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_BraceA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_BraceB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_BraceC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_CombatIdlePoseA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_CombatIdlePoseB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_CombatIdlePoseC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_DeathFlyBackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_DeathFromJumpStabFlipUnitInAir">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_DodgeBack">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_IdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_IdleB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_IdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_IdleD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_JumpStabFlipUnitInAir">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_PokeAttack">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_React">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_RunFwdA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_SpawnA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_StrafeBackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_StrafeFwdA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Spearman_VictoryA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Swordsman_AttackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Swordsman_DodgeA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Swordsman_HeroAttackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Swordsman_IdleCombatA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Swordsman_IdleCombatB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Swordsman_IdleCombatC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Swordsman_IdleCombatD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Swordsman_ReactA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Swordsman_ReactRangedA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Swordsman_ReactRangedB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Swordsman_ReactRangedC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Swordsman_ReactRangedD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Swordsman_SpawnA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Tank_MainGunDeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitHeavy_Attack_2HandAxeA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitHeavy_BreathingA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitHeavy_Death_HitToHeadA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitHeavy_MountedTurnLeftA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitHeavy_Run_2HandedAxeA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitHeavy_StrafeBack_2HAxe">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitHeavy_StrafeFwd_2HAxe">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitHorse_BreathingA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitHorse_CombatIdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitHorse_IdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitHorse_IdleD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitHorse_MountedDeathB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitHorse_MountedDeathC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitHorse_MountedDeathD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitHorse_RunFwdB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitHorse_RunStopC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitHorse_RunStopD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_BreathingA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_BreathingA_NoArms">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_BreathingA_NoArmsUncompressed">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_CombatRun_SwordAndShieldA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_CorkscrewDeathFromSwordsmanHeroA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_Death_LegionHeroAttackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_Death_SamuraiHeroAttackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_MountedDeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_MountedDeathB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_MountedDeathC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_ProjectileDeathFlyBackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_RunCombat_BowAndArrowA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_RunStop_SwordAndShieldA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_Run_BowAndArrowA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_Run_SwordAndShieldA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_StrafeBack_BowAndArrowA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_StrafeBack_SwordAndShieldA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_StrafeFwd_BowAndArrowA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UnitMedium_StrafeFwd_SwordAndShieldA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_UniyHeavy_MountedTurnRightA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_u_roman_ballista_attacka">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_u_roman_ballista_combat_ready_idle">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_u_roman_ballista_deatha">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_u_roman_ballista_deathb">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_u_roman_ballista_idlea">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_u_roman_ballista_idleb">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_u_roman_ballista_run">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_WarriorMonk_Death">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_WarriorMonk_HeroDeath">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Warrior_AttackMeleeB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Warrior_BlockA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Warrior_BraceA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Warrior_BraceB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Warrior_BraceC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Warrior_BraceD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Warrior_DeathMeleeA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Warrior_DeathMeleeB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Warrior_DodgeAndReturn">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Warrior_IdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Warrior_IdleB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Warrior_IdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Warrior_IdleD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Warrior_RunStopA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Warrior_RunStopB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Warrior_RunStopC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\ANIMATION_Warrior_RunStopD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BallistaOp_AO">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Bannerman_Shield_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Bannerman_Shield_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseFemale_SouthAmerican_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseFemale_SouthAmerican_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseFemale_SouthAmerican_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseFemale_SouthAmerican_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseFemale_SouthAmerican_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseFemale_WhiteWalker_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseFemale_WhiteWalker_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseFemale_WhiteWalker_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseFemale_WhiteWalker_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseFemale_WhiteWalker_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseMale_Caucasian_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseMale_Caucasian_gloss">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseMale_Caucasian_metalness_2">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseMale_Caucasian_normal0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseMale_Caucasian_normal1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseMale_WhiteWalker_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseMale_WhiteWalker_gloss">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseMale_WhiteWalker_metalness_2">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseMale_WhiteWalker_normal0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_BaseMale_WhiteWalker_normal1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Black_Gloss">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Black_Metalness">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Builder_Ancient_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Builder_Ancient_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Builder_Ancient_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Builder_Ancient_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Burn_BaseColor">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Burn_G">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Burn_M">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Ballista_Black_TintMask">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Bannerman_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Bannerman_Shield_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Baratheon_Brute_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Baratheon_Brute_Helm_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_BaseFemale_WhiteWalker_a_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_BaseMale_Caucasian_albedo_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_BaseMale_Undead_a_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_BaseMale_WhiteWalker_albedo_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Black_Dragon_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Builder_Ancient_a_Builder_Ancient_t">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_DIS_REL_Base_B_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Dothraki_Screamer_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Fire_Dragon_Black_TintMask">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Flayer_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_FXt_Archer_Arrow_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Green_Dragon_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Horseman_a_Horseman_t">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Iron_Fleet_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Iron_Fleet_Sail_Back_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Iron_Fleet_Sail_Front_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Iron_Reaver_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Kingsguard_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Kingsguard_Helm_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Kingsguard_Shield_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_NWON_Isle_O_Faces_Trees_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_NWON_Tsingy_Decal_B_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_PeltastMak_a_tweak_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Pikemen_a_Pikemen_t">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Pillage_Construction_01_B_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Armor_A_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Armor_B_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Armor_C_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Armor_D_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Helm_A_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Helm_B_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Helm_C_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Helm_D_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Shield_A_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Shield_B_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Shield_C_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Shield_D_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Reach_Knight_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Reach_Knight_HorseArmor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Red_Cloak_Armor_a_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Red_Cloak_Cape_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Red_Cloak_Helmet_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Red_Cloak_Shield_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Ruin_Debris_Decal_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Saka_HorseArcher_a_Saka_HorseArcher_t">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Samurai_Armor_a_Samurai_Armor_t">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Sandsnake_Body_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_slinger_armor_a_slinger_armor_t">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_thracepelta_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Tully_Longbowman_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Undead_HorseA_a_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Unsullied_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Unsullied_Helm_Shield_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Vale_Knight_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Vale_Knight_HorseArmor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Warlock_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_warrior_armor_a_Warrior_armor_t">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Warrior_a_Warrior_t">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Weirwood_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_White_Dragon_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_White_Walker_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_White_Walker_Spear_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_White_Walker_Sword_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Wildling_Raider_Armor_Warrior_armor_t">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Wildling_Raider_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DIS_REL_Base_A">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DIS_REL_Base_AO">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DIS_REL_Base_E">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DIS_REL_Base_G">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DIS_REL_Base_M">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DIS_REL_Base_N0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_DIS_REL_Base_N1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Flat_Normal0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Flat_Normal1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_FOW_Ruin_Debris_Decal">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_FXt_DustSmoke1_Sheet">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_FXt_Flames04">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_FX_TrailWhite_01">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Galley_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Galley_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Galley_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Galley_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Galley_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Horseman_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Horseman_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Horseman_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Horseman_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Horseman_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Knight_Armor_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Knight_Armor_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Knight_Armor_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Knight_Armor_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Knight_Armor_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Knight_HorseArmor_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Knight_HorseArmor_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Knight_HorseArmor_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Knight_HorseArmor_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Knight_HorseArmor_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Knight_Var_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Knight_Var_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Knight_Var_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Knight_Var_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Knight_Var_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_legion_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_legion_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_legion_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_legion_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_legion_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Missionary_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Missionary_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Missionary_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Missionary_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Missionary_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_NWON_Tsingy_Decal_B">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_NWON_Tsingy_Decal_FOW">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_NWON_Tsingy_Decal_G">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_NWON_Tsingy_Decal_H">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Pikemen_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Pikemen_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Pikemen_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Pikemen_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Pikemen_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Pillage_Construction_01_G">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Pillage_Construction_01_N0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Pillage_Construction_01_N1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Pillage_Construction_01_O">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Quadrireme_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Quadrireme_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Quadrireme_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Quadrireme_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Quadrireme_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_RES_Citrus_G">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_RES_Citrus_N0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_RES_Citrus_N1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_RES_Citrus_O">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Ruin_Debris_Decal">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Ruin_Debris_Decal_H">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Sail_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Sail_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Sail_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Sail_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Sail_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Saka_HorseArcher_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Saka_HorseArcher_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Saka_HorseArcher_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Saka_HorseArcher_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Saka_HorseArcher_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Samurai_Accessories_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Samurai_Accessories_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Samurai_Accessories_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Samurai_Armor_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Samurai_Armor_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Samurai_Armor_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Samurai_Armor_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Samurai_Armor_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Scout_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Scout_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Scout_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Scout_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Scout_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_slinger_armor_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_slinger_armor_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_slinger_armor_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_slinger_armor_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_slinger_armor_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_spearman_AO">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_spearman_G">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_spearman_M">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_spearman_N0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_spearman_N1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Spearman_var_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Spearman_var_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Spearman_var_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Spearman_var_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Spearman_var_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_swordsmancorrections_AO">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_swordsmancorrections_G">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_swordsmancorrections_M">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_swordsmancorrections_N0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_swordsmancorrections_N1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_swordsman_AO">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_swordsman_G">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_swordsman_M">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_swordsman_N0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_swordsman_N1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Swordsman_var_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Swordsman_var_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Swordsman_var_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_TER_Ice_Chunks_G">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_TER_Ice_Chunks_M">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_thracepelta_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_thracepelta_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_TileBase_Metalness">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Trees_Decid_N0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Trees_Decid_N1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_warrior weapon gloss">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Warrior_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_warrior_armor_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_warrior_armor_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_warrior_armor_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_warrior_armor_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Warrior_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Warrior_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Warrior_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_Warrior_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_warrior_test_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\SHARED_DATA\TEXTURE_White_AO">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\terrain\TerrainAssetSet_Base.blp">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\terrain\TerrainElementSet_Base.blp">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\UI\Icons.blp">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\units\ballista.blp">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\units\fire_dragon.blp">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\units\units.blp">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\MacOS\BLPs\VFX.blp">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\landmarks\hero_buildings.blp">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\LeaderFallbacks.blp">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Archer_BraceA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Archer_BraceB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Archer_BraceC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Archer_BraceD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Archer_CombatIdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Archer_DuckAndStepBackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Archer_FireArrowStraightA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Archer_FireArrowThenSwingBowA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Archer_HeroFireArrowAndCelebrateA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Archer_SpawnA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Archer_StandingIdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Archer_StandingIdleB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Archer_StandingIdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Archer_StandingIdleD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_ballista_static_anim">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_AttackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_DeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_DeathFromHeroAttackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_DodgeA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_HeroAttackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_IdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_IdleB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_IdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_IdleCombatA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_IdleCombatB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_IdleCombatC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_IdleCombatD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_IdleD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_React">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_ReactRangedA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_ReactRangedB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_ReactRangedC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_ReactRangedD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_RunA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_RunStopA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_RunStopB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_RunStopC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_RunStopD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Berzerker_Spawn">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_CavalryHorse_ReactA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_CavalryHorse_SpawnA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Cavalry_ReactA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Cavalry_SpawnA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Cavalry_Victory">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_dragon_die_anim">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_dragon_fight_anim">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_dragon_fly_anim">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_dragon_hurt_anim">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_dragon_idle_anim">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_dragon_landing_anim">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Galley_AttackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Galley_AttackArrowsA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Galley_DeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Galley_IdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Galley_RunA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Galley_RunStopA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Horseman_BipedalDeathMeleeA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Horse_JoustDeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Horse_JoustDefendA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Horse_TurnLeftA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Horse_TurnRightA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Impr_HeroDeath">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Infantry_DeathB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_KnightMounted_RunFwdB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Knight_CombatIdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Knight_IdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Knight_IdleD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Knight_JoustDeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Knight_JoustDefendA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Knight_ReactRangedA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Knight_ReactRangedB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Knight_RunStopC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Knight_RunStopD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Missionary_Attack">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Missionary_Backward">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Missionary_Death">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Missionary_Forward">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Missionary_IdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Missionary_IdleB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Missionary_IdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Missionary_IdleD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Missionary_Run">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Missionary_Run_Stop">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Pikeman_DeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Pikeman_DeathB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Quadrireme_Attack_L">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Quadrireme_Attack_R">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Quadrireme_Death">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Quadrireme_IdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Quadrireme_RunA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Quadrireme_RunStopA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Redcoat_DeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Redcoat_HeroicA_Death">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_SakaHorseArcher_RunFwdB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Saka_HorseArcher_AttackLeftA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Saka_HorseArcher_AttackRightA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Saka_HorseArcher_BraceA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Saka_HorseArcher_DefendFrontA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Saka_HorseArcher_IdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Saka_HorseArcher_ReactA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Saka_HorseArcher_RunStopC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Saka_Horse_ArcherAttackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_AttackD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_AttackE">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_BraceA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_BraceB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_BraceC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_DeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_DeathB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_DodgeBack">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_Duck">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_FortifyA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_FortifyB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_FortifyC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_FortifyD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_IdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_IdleB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_IdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_IdleD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_Jog">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_Run">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_RunStopA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_RunStopB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_RunStopC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_RunStopD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Scout_StrafeBackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_Attack">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_Backward">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_BraceA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_BraceB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_BraceC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_Combat_Run">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_DeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_Defend">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_Dodge">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_Forward">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_Hero">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_IdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_IdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_IdleD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_Idle_CombatA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_Idle_CombatB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_Idle_CombatC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_Idle_CombatD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_React">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_Run">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_Spawn">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Slinger_Victory">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_BraceA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_BraceB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_BraceC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_CombatIdlePoseA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_CombatIdlePoseB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_CombatIdlePoseC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_DeathFlyBackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_DeathFromJumpStabFlipUnitInAir">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_DodgeBack">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_IdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_IdleB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_IdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_IdleD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_JumpStabFlipUnitInAir">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_PokeAttack">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_React">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_RunFwdA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_SpawnA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_StrafeBackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_StrafeFwdA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Spearman_VictoryA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Swordsman_AttackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Swordsman_DodgeA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Swordsman_HeroAttackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Swordsman_IdleCombatA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Swordsman_IdleCombatB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Swordsman_IdleCombatC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Swordsman_IdleCombatD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Swordsman_ReactA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Swordsman_ReactRangedA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Swordsman_ReactRangedB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Swordsman_ReactRangedC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Swordsman_ReactRangedD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Swordsman_SpawnA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Tank_MainGunDeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitHeavy_Attack_2HandAxeA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitHeavy_BreathingA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitHeavy_Death_HitToHeadA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitHeavy_MountedTurnLeftA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitHeavy_Run_2HandedAxeA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitHeavy_StrafeBack_2HAxe">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitHeavy_StrafeFwd_2HAxe">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitHorse_BreathingA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitHorse_CombatIdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitHorse_IdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitHorse_IdleD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitHorse_MountedDeathB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitHorse_MountedDeathC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitHorse_MountedDeathD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitHorse_RunFwdB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitHorse_RunStopC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitHorse_RunStopD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_BreathingA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_BreathingA_NoArms">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_BreathingA_NoArmsUncompressed">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_CombatRun_SwordAndShieldA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_CorkscrewDeathFromSwordsmanHeroA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_Death_LegionHeroAttackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_Death_SamuraiHeroAttackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_MountedDeathA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_MountedDeathB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_MountedDeathC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_ProjectileDeathFlyBackA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_RunCombat_BowAndArrowA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_RunStop_SwordAndShieldA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_Run_BowAndArrowA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_Run_SwordAndShieldA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_StrafeBack_BowAndArrowA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_StrafeBack_SwordAndShieldA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_StrafeFwd_BowAndArrowA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UnitMedium_StrafeFwd_SwordAndShieldA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_UniyHeavy_MountedTurnRightA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_u_roman_ballista_attacka">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_u_roman_ballista_combat_ready_idle">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_u_roman_ballista_deatha">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_u_roman_ballista_deathb">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_u_roman_ballista_idlea">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_u_roman_ballista_idleb">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_u_roman_ballista_run">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_WarriorMonk_Death">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_WarriorMonk_HeroDeath">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Warrior_AttackMeleeB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Warrior_BlockA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Warrior_BraceA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Warrior_BraceB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Warrior_BraceC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Warrior_BraceD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Warrior_DeathMeleeA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Warrior_DeathMeleeB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Warrior_DodgeAndReturn">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Warrior_IdleA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Warrior_IdleB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Warrior_IdleC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Warrior_IdleD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Warrior_RunStopA">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Warrior_RunStopB">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Warrior_RunStopC">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\ANIMATION_Warrior_RunStopD">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BallistaOp_AO">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Bannerman_Shield_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Bannerman_Shield_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseFemale_SouthAmerican_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseFemale_SouthAmerican_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseFemale_SouthAmerican_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseFemale_SouthAmerican_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseFemale_SouthAmerican_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseFemale_WhiteWalker_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseFemale_WhiteWalker_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseFemale_WhiteWalker_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseFemale_WhiteWalker_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseFemale_WhiteWalker_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseMale_Caucasian_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseMale_Caucasian_gloss">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseMale_Caucasian_metalness_2">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseMale_Caucasian_normal0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseMale_Caucasian_normal1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseMale_WhiteWalker_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseMale_WhiteWalker_gloss">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseMale_WhiteWalker_metalness_2">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseMale_WhiteWalker_normal0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_BaseMale_WhiteWalker_normal1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Black_Gloss">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Black_Metalness">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Builder_Ancient_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Builder_Ancient_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Builder_Ancient_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Builder_Ancient_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Burn_BaseColor">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Burn_G">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Burn_M">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Ballista_Black_TintMask">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Bannerman_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Bannerman_Shield_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Baratheon_Brute_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Baratheon_Brute_Helm_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_BaseFemale_WhiteWalker_a_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_BaseMale_Caucasian_albedo_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_BaseMale_Undead_a_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_BaseMale_WhiteWalker_albedo_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Black_Dragon_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Builder_Ancient_a_Builder_Ancient_t">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_DIS_REL_Base_B_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Dothraki_Screamer_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Fire_Dragon_Black_TintMask">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Flayer_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_FXt_Archer_Arrow_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Green_Dragon_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Horseman_a_Horseman_t">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Iron_Fleet_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Iron_Fleet_Sail_Back_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Iron_Fleet_Sail_Front_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Iron_Reaver_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Kingsguard_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Kingsguard_Helm_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Kingsguard_Shield_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_NWON_Isle_O_Faces_Trees_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_NWON_Tsingy_Decal_B_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_PeltastMak_a_tweak_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Pikemen_a_Pikemen_t">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Pillage_Construction_01_B_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Armor_A_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Armor_B_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Armor_C_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Armor_D_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Helm_A_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Helm_B_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Helm_C_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Helm_D_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Shield_A_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Shield_B_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Shield_C_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Rainbow_Guard_Shield_D_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Reach_Knight_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Reach_Knight_HorseArmor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Red_Cloak_Armor_a_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Red_Cloak_Cape_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Red_Cloak_Helmet_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Red_Cloak_Shield_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Ruin_Debris_Decal_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Saka_HorseArcher_a_Saka_HorseArcher_t">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Samurai_Armor_a_Samurai_Armor_t">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Sandsnake_Body_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_slinger_armor_a_slinger_armor_t">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_thracepelta_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Tully_Longbowman_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Undead_HorseA_a_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Unsullied_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Unsullied_Helm_Shield_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Vale_Knight_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Vale_Knight_HorseArmor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Warlock_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_warrior_armor_a_Warrior_armor_t">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Warrior_a_Warrior_t">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Weirwood_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_White_Dragon_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_White_Walker_Armor_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_White_Walker_Spear_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_White_Walker_Sword_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Wildling_Raider_Armor_Warrior_armor_t">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DiffuseTint_Wildling_Raider_null">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DIS_REL_Base_A">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DIS_REL_Base_AO">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DIS_REL_Base_E">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DIS_REL_Base_G">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DIS_REL_Base_M">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DIS_REL_Base_N0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_DIS_REL_Base_N1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Flat_Normal0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Flat_Normal1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_FOW_Ruin_Debris_Decal">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_FXt_DustSmoke1_Sheet">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_FXt_Flames04">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_FX_TrailWhite_01">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Galley_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Galley_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Galley_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Galley_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Galley_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Horseman_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Horseman_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Horseman_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Horseman_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Horseman_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Knight_Armor_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Knight_Armor_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Knight_Armor_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Knight_Armor_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Knight_Armor_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Knight_HorseArmor_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Knight_HorseArmor_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Knight_HorseArmor_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Knight_HorseArmor_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Knight_HorseArmor_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Knight_Var_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Knight_Var_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Knight_Var_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Knight_Var_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Knight_Var_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_legion_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_legion_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_legion_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_legion_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_legion_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Missionary_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Missionary_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Missionary_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Missionary_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Missionary_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_NWON_Tsingy_Decal_B">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_NWON_Tsingy_Decal_FOW">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_NWON_Tsingy_Decal_G">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_NWON_Tsingy_Decal_H">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Pikemen_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Pikemen_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Pikemen_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Pikemen_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Pikemen_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Pillage_Construction_01_G">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Pillage_Construction_01_N0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Pillage_Construction_01_N1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Pillage_Construction_01_O">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Quadrireme_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Quadrireme_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Quadrireme_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Quadrireme_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Quadrireme_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_RES_Citrus_G">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_RES_Citrus_N0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_RES_Citrus_N1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_RES_Citrus_O">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Ruin_Debris_Decal">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Ruin_Debris_Decal_H">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Sail_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Sail_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Sail_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Sail_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Sail_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Saka_HorseArcher_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Saka_HorseArcher_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Saka_HorseArcher_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Saka_HorseArcher_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Saka_HorseArcher_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Samurai_Accessories_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Samurai_Accessories_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Samurai_Accessories_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Samurai_Armor_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Samurai_Armor_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Samurai_Armor_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Samurai_Armor_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Samurai_Armor_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Scout_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Scout_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Scout_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Scout_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Scout_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_slinger_armor_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_slinger_armor_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_slinger_armor_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_slinger_armor_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_slinger_armor_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_spearman_AO">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_spearman_G">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_spearman_M">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_spearman_N0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_spearman_N1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Spearman_var_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Spearman_var_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Spearman_var_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Spearman_var_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Spearman_var_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_swordsmancorrections_AO">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_swordsmancorrections_G">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_swordsmancorrections_M">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_swordsmancorrections_N0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_swordsmancorrections_N1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_swordsman_AO">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_swordsman_G">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_swordsman_M">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_swordsman_N0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_swordsman_N1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Swordsman_var_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Swordsman_var_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Swordsman_var_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_TER_Ice_Chunks_G">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_TER_Ice_Chunks_M">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_thracepelta_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_thracepelta_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_TileBase_Metalness">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Trees_Decid_N0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Trees_Decid_N1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_warrior weapon gloss">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Warrior_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_warrior_armor_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_warrior_armor_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_warrior_armor_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_warrior_armor_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Warrior_g">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Warrior_m">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Warrior_n0">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_Warrior_n1">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_warrior_test_ao">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\SHARED_DATA\TEXTURE_White_AO">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\terrain\TerrainAssetSet_Base.blp">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\terrain\TerrainElementSet_Base.blp">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\UI\Icons.blp">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\units\ballista.blp">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\units\fire_dragon.blp">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\units\units.blp">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Platforms\Windows\BLPs\VFX.blp">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Agendas.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Beliefs.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Buildings.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_CIty_States.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Civics.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_CivilizationInfo.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Civilizations.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Config.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_ConfigText.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Districts.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Eras.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_GameSpeeds.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Global_Parameters.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Gossip.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Great_People.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Great_Works.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Icons.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Improvements.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Leaders.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Leader_Scenes.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Loading_Screen.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Modifiers.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_PlayerColors.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Policies.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Projects.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Religions.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_RemoveData.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Resources.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Scenario_Rules.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Scoring.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Technologies.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Terrains.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Text.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Text_Cities.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Text_Citizens.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Text_City_States.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Text_Great_People.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Text_Leaders.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Units.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Data\WotFK_Victories.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Maps\WotFKScenario.Civ6Map">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\Scripts\WotFKScenario.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\UI\WorldRankings.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scenarios\WotFK\UI\WorldRankings.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scripts\ACoIaF_CityReplacement.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scripts\ACoIaF_GameplaySchema.sql">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scripts\ACoIaF_Greyjoy.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scripts\ACoIaF_Olenna_Trait.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scripts\ACoIaF_RaF_Icons.sql">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scripts\ACoIaF_WesterosEssos_Positioning.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scripts\ACoIaF_Westeros_Positioning.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UI\CityBannerManager.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UI\CityBannerManager.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UI\EspionageEscape.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UI\EspionageEscape.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UI\GovernmentScreen.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UI\GovernmentScreen.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UI\ReligionScreen.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UI\ReligionScreen.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UI\Replacements\CityStates.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UI\TechAndCivicUnlockables.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UI\TechCivicCompletedPopup.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UI\TechTree.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UI\TechTreeIconLoader_EnvoyAwarded.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UI\TopPanel.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UI\TopPanel.xml">
+      <SubType>Content</SubType>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildLocalExtensionPath)Civ6.targets" />
+</Project>
