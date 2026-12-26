@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Invisible UI context: exists only to load WW_GS_UI_Scripts.lua into the
+     InGame UI context so it can call CityManager.RequestCommand. -->
+<Context>
+	<LuaContext FileName="WW_GS_UI_Scripts" ID="ACoIaF_XP2"/>
+</Context>

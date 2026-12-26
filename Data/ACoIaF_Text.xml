@@ -4421,6 +4421,14 @@
 			<Text>Unlock the White Walker ability to transform a grass, plains, or desert tile into a snow tile. Due to the limitations of Civization 6 you will not be able to see the changes outside of Strategic View without saving and reloading the game.</Text>
 		</Row>
 
+		<Row Tag="LOC_IMPROVEMENT_CMD_PURCHASE_NAME" Language="en_US">
+			<Text>Winterize Fixer</Text>
+		</Row>
+
+		<Row Tag="LOC_IMPROVEMENT_CMD_PURCHASE_DESCRIPTION" Language="en_US">
+			<Text>Auto buys the winterized tile within territory to fix no-yield bug.</Text>
+		</Row>
+
 
 
 

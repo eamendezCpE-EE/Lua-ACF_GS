@@ -84,20 +84,85 @@ function setWhiteWalkerDiplomaticState()
 	end
 end
 
+-- Winterization 
+
+-- local m_eSnow = GameInfo.Terrains['TERRAIN_SNOW'].Index;
+
+local function GetWorldBuilderCityMgr()
+	if (WorldBuilder ~= nil and WorldBuilder.CityManager ~= nil) then
+		return WorldBuilder.CityManager();
+	end
+	return nil;
+end
+
+local function RemoveTrigger(pPlot)
+	ImprovementBuilder.SetImprovementType(pPlot, -1, 0); --remove any improvement
+end
+
+-- Release the plot from its city. Prefer WorldBuilder.CityManager; fall back
+-- to Plot:SetOwner. Returns nothing -- afterwards the plot is unowned.
+local function DisownPlot(pPlot, iX, iY)
+	local wb = GetWorldBuilderCityMgr();
+	if (wb ~= nil) then
+		wb:SetPlotOwner(iX, iY, false);
+	else
+		pPlot:SetOwner(-1, -1, false, true);
+	end
+end
+
+local function ConvertToSnow(pPlot)
+	ResourceBuilder.SetResourceType(pPlot, -1, 0); --remove any resource
+	TerrainBuilder.SetTerrainType(pPlot, g_TERRAIN_TYPE_TUNDRA);
+	-- if (ResourceBuilder ~= nil) then ResourceBuilder.SetResourceType(pPlot, -1, 0); end
+	-- TerrainBuilder.SetTerrainType(pPlot, m_eSnow);
+end
+
+-- function WhiteWalker_BringWinter(PlotX, PlotY, ImprovementID, PlayerID, ResourceID, Unknown1, Unknown2)
+-- 	local winterize	= GameInfo.Improvements['IMPROVEMENT_WINTERIZE'].Index;
+-- 	if (ImprovementID == winterize) then									
+-- 		plot = Map.GetPlot(PlotX, PlotY)
+-- 		ImprovementBuilder.SetImprovementType(plot, -1, 0); --remove any improvement
+-- 		ResourceBuilder.SetResourceType(plot, -1, 0); --remove any resource
+-- 		TerrainBuilder.SetTerrainType(plot, g_TERRAIN_TYPE_SNOW);
+-- 		if(not silent) then
+-- 			print("Is it cold in here?");
+-- 		end
+-- 	end
+-- end
+
 function WhiteWalker_BringWinter(PlotX, PlotY, ImprovementID, PlayerID, ResourceID, Unknown1, Unknown2)
 	local winterize	= GameInfo.Improvements['IMPROVEMENT_WINTERIZE'].Index;
-	if (ImprovementID == winterize) then									
-		plot = Map.GetPlot(PlotX, PlotY)
-		ImprovementBuilder.SetImprovementType(plot, -1, 0); --remove any improvement
-		ResourceBuilder.SetResourceType(plot, -1, 0); --remove any resource
+	local auto_purchase = GameInfo.Improvements['IMPROVEMENT_CMD_PURCHASE'].Index;
+	if (ImprovementID == winterize) then		
+		plot = Map.GetPlot(PlotX, PlotY)		
+		local iOwner = plot:GetOwner();		
+		RemoveTrigger(plot);
+		if (iOwner == PlayerID) then
+			-- KNOWN LIMITATION -- purchase range (the "4th ring"):
+			--   A city can only gold-PURCHASE tiles in its inner rings (1-3);
+			--   tiles from the 4th ring outward were acquired by CULTURE and can
+			--   only ever be re-acquired by culture, never bought. So for an owned
+			--   tile beyond ring 3 this path will disown+convert fine, but the
+			--   purchase step is a no-op (the game won't sell it) -> the tile ends
+			--   up neutral+snow and the city must culture-grab it back over a few
+			--   turns (which then re-applies +3). The UI log shows this as
+			--   thisPlotPurchasable=false. Not fixable via purchase; a culture
+			--   reclaim or a plot-local yield would be needed for those tiles.
+			DisownPlot(plot, PlotX, PlotY);
+			ConvertToSnow(plot);
+			-- Re-emit the cmd-purchase marker; owned by playerID so UI knows who buys.
+			ImprovementBuilder.SetImprovementType(plot, auto_purchase, PlayerID);
+			print(string.format("Winterize[winterize-full]: (%d,%d) OWNED by us -> disowned+snow, emitted cmd-purchase marker (player=%d)", PlotX, PlotY, PlayerID));
+		else
+			-- Unowned (or enemy): just convert. No re-acquire -- when the city
+			-- later takes a snow tile it enters ownership as snow and gets +3.
+			ConvertToSnow(plot);
+			print(string.format("Winterize[winterize-full]: (%d,%d) owner=%d (not us) -> snow only, no claim", PlotX, PlotY, iOwner));
+		end			
 		if(not silent) then
 			print("Is it cold in here?");
 		end
-		TerrainBuilder.SetTerrainType(plot, g_TERRAIN_TYPE_SNOW);
 
-		local localPlayerVis:table = PlayersVisibility[PlayerID];
-		local pCurPlayerVisibility = PlayersVisibility[PlayerID];
-		local iPlotIndex = Map.GetPlot(PlotX, PlotY):GetIndex();
 	end
 end
 

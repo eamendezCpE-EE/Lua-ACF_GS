@@ -15,6 +15,7 @@
 		<Row Type="TRAIT_LEADER_NECROMANCER" Kind="KIND_TRAIT"/>
 
 		<Row Type="IMPROVEMENT_WINTERIZE" Kind="KIND_IMPROVEMENT"/>
+		<Row Type="IMPROVEMENT_CMD_PURCHASE" Kind="KIND_IMPROVEMENT"/>
 
 		<Row Type="PROJECT_CONVERSION_CEREMONY" Kind="KIND_PROJECT"/>
 		<!-- <Row Type="PROJECT_MINE_THE_WALL" Kind="KIND_PROJECT"/> -->
@@ -71,6 +72,7 @@
 		<Row Type="PROMOTION_CLASS_WIGHT" Kind="KIND_PROMOTION_CLASS"/>
 
 		<Row Type="MODIFIER_PLAYER_CITY_ADD_POPULATION" Kind="KIND_MODIFIER"/>
+		<Row Type="WW_DYNMOD_SNOW_PURCHASE_FREE" Kind="KIND_MODIFIER"/>
 	</Types>
 
 	<Civilizations>
@@ -126,6 +128,7 @@
 
 	<TraitModifiers>
 		<Row TraitType="TRAIT_LEADER_NECROMANCER" ModifierId="TRAIT_LEADER_GRANT_ICE"/>
+		<Row TraitType="TRAIT_LEADER_NECROMANCER" ModifierId="TRAIT_LEADER_REDUCED_TILES"/>
 	</TraitModifiers>
 
 	<ExcludedDistricts>
@@ -305,14 +308,11 @@
 		<Row TraitType="TRAIT_LEADER_MAJOR_CIV" ModifierId="TRAIT_NO_EMBASSEY_ON_WHITE_WALKERS"/>
 		<Row TraitType="TRAIT_LEADER_MAJOR_CIV" ModifierId="TRAIT_WW_WARMONGER"/>
 		
-		<Row TraitType="TRAIT_CIVILIZATION_WHITEWALKER" ModifierId="TRAIT_WW_INCREASED_SNOW_PRODUCTION"/>
-		<Row TraitType="TRAIT_CIVILIZATION_WHITEWALKER" ModifierId="TRAIT_WW_INCREASED_SNOW_HILLS_PRODUCTION"/>
-		<Row TraitType="TRAIT_CIVILIZATION_WHITEWALKER" ModifierId="TRAIT_WW_INCREASED_SNOW_SCIENCE"/>
-		<Row TraitType="TRAIT_CIVILIZATION_WHITEWALKER" ModifierId="TRAIT_WW_INCREASED_SNOW_HILLS_SCIENCE"/>
-		<Row TraitType="TRAIT_CIVILIZATION_WHITEWALKER" ModifierId="TRAIT_WW_INCREASED_SNOW_CULTURE"/>
-		<Row TraitType="TRAIT_CIVILIZATION_WHITEWALKER" ModifierId="TRAIT_WW_INCREASED_SNOW_HILLS_CULTURE"/>
-		<Row TraitType="TRAIT_CIVILIZATION_WHITEWALKER" ModifierId="TRAIT_WW_INCREASED_SNOW_FOOD"/>
-		<Row TraitType="TRAIT_CIVILIZATION_WHITEWALKER" ModifierId="TRAIT_WW_INCREASED_SNOW_HILLS_FOOD"/>
+		<Row TraitType="TRAIT_CIVILIZATION_WHITEWALKER" ModifierId="TRAIT_WW_INCREASED_COLD_PRODUCTION"/>
+		<Row TraitType="TRAIT_CIVILIZATION_WHITEWALKER" ModifierId="TRAIT_WW_INCREASED_COLD_SCIENCE"/>
+		<Row TraitType="TRAIT_CIVILIZATION_WHITEWALKER" ModifierId="TRAIT_WW_INCREASED_COLD_CULTURE"/>
+		<Row TraitType="TRAIT_CIVILIZATION_WHITEWALKER" ModifierId="TRAIT_WW_INCREASED_COLD_FOOD"/>
+		
 		<Row TraitType="TRAIT_CIVILIZATION_WHITEWALKER" ModifierId="TRAIT_BLIZZARD_PREVENTION_CRIPPLING"/>
 		<Row TraitType="TRAIT_CIVILIZATION_WHITEWALKER" ModifierId="TRAIT_BLIZZARD_PREVENTION_SIGNIFICANT"/>
 		<Row TraitType="TRAIT_CIVILIZATION_WHITEWALKER" ModifierId="TRAIT_BLIZZARD_DOUBLE_DAMAGE_SIGNIFICANT"/>
@@ -385,6 +385,7 @@
 	
 	<Improvements>
 		<Row ImprovementType="IMPROVEMENT_WINTERIZE" Name="LOC_IMPROVEMENT_WINTERIZE_NAME" Description="LOC_IMPROVEMENT_WINTERIZE_DESCRIPTION" Icon="ICON_IMPROVEMENT_WINTERIZE" PlunderType="PLUNDER_GOLD" PlunderAmount="50" Buildable="true" TilesRequired="2" CanBuildOutsideTerritory="true" TraitType="TRAIT_CIVILIZATION_IMPROVEMENT_WINTERIZE"/>
+		<Row ImprovementType="IMPROVEMENT_CMD_PURCHASE" Name="LOC_IMPROVEMENT_CMD_PURCHASE_NAME" Description="LOC_IMPROVEMENT_CMD_PURCHASE_DESCRIPTION" Icon="ICON_IMPROVEMENT_WINTERIZE" PlunderType="NO_PLUNDER" Buildable="true" CanBuildOutsideTerritory="true"/>
 	</Improvements>
 
 	<Improvement_ValidFeatures>
@@ -403,6 +404,15 @@
 		<Row ImprovementType="IMPROVEMENT_WINTERIZE" TerrainType="TERRAIN_DESERT_HILLS"/>
 		<Row ImprovementType="IMPROVEMENT_WINTERIZE" TerrainType="TERRAIN_TUNDRA"/>
 		<Row ImprovementType="IMPROVEMENT_WINTERIZE" TerrainType="TERRAIN_TUNDRA_HILLS"/>
+
+		<Row ImprovementType="IMPROVEMENT_CMD_PURCHASE" TerrainType="TERRAIN_GRASS"/>
+		<Row ImprovementType="IMPROVEMENT_CMD_PURCHASE" TerrainType="TERRAIN_GRASS_HILLS"/>
+		<Row ImprovementType="IMPROVEMENT_CMD_PURCHASE" TerrainType="TERRAIN_PLAINS"/>
+		<Row ImprovementType="IMPROVEMENT_CMD_PURCHASE" TerrainType="TERRAIN_PLAINS_HILLS"/>
+		<Row ImprovementType="IMPROVEMENT_CMD_PURCHASE" TerrainType="TERRAIN_DESERT"/>
+		<Row ImprovementType="IMPROVEMENT_CMD_PURCHASE" TerrainType="TERRAIN_DESERT_HILLS"/>
+		<Row ImprovementType="IMPROVEMENT_CMD_PURCHASE" TerrainType="TERRAIN_TUNDRA"/>
+		<Row ImprovementType="IMPROVEMENT_CMD_PURCHASE" TerrainType="TERRAIN_TUNDRA_HILLS"/>
 	</Improvement_ValidTerrains>
 
 	<Improvement_ValidResources>
@@ -596,10 +606,10 @@
 	<Units>
 		<Row UnitType="UNIT_WIGHT" BaseMoves="1" Cost="-1" AdvisorType="ADVISOR_CONQUEST" BaseSightRange="2" ZoneOfControl="true" Domain="DOMAIN_LAND" FormationClass="FORMATION_CLASS_LAND_COMBAT" Name="LOC_CIVILIZATION_UNIT_WIGHT_NAME" PrereqPopulation="99" Description="LOC_CIVILIZATION_UNIT_WIGHT_DESCRIPTION" PurchaseYield="YIELD_GOLD" PromotionClass="PROMOTION_CLASS_WIGHT" StrategicResource="RESOURCE_LIFE" Combat="25" TraitType="TRAIT_CIVILIZATION_UNIT_WIGHT"/>
 		<Row UnitType="UNIT_WIGHT_II" BaseMoves="1" Cost="-1" AdvisorType="ADVISOR_CONQUEST" BaseSightRange="2" ZoneOfControl="true" Domain="DOMAIN_LAND" FormationClass="FORMATION_CLASS_LAND_COMBAT" Name="LOC_CIVILIZATION_UNIT_WIGHT_II_NAME" PrereqPopulation="99" Description="LOC_CIVILIZATION_UNIT_WIGHT_II_DESCRIPTION" PurchaseYield="YIELD_GOLD" PromotionClass="PROMOTION_CLASS_WIGHT" StrategicResource="RESOURCE_LIFE" Combat="45" TraitType="TRAIT_CIVILIZATION_UNIT_WIGHT" PrereqTech="TECH_OATHS"/>
-		<Row UnitType="UNIT_WHITE_WALKER" Cost="40" BaseMoves="2" BaseSightRange="2" ZoneOfControl="true" Domain="DOMAIN_LAND" Combat="35" FormationClass="FORMATION_CLASS_LAND_COMBAT" PopulationCost="1" PromotionClass="PROMOTION_CLASS_MELEE" AdvisorType="ADVISOR_CONQUEST" Name="LOC_CIVILIZATION_UNIT_WHITE_WALKER_NAME" Description="LOC_CIVILIZATION_UNIT_WHITE_WALKER_DESCRIPTION" TraitType="TRAIT_CIVILIZATION_UNIT_WHITE_WALKER" BuildCharges="1"/>
-		<Row UnitType="UNIT_WHITE_WALKER_II" Cost="150" BaseMoves="2" BaseSightRange="2" ZoneOfControl="true" Domain="DOMAIN_LAND" Combat="70" FormationClass="FORMATION_CLASS_LAND_COMBAT" PopulationCost="1" PromotionClass="PROMOTION_CLASS_MELEE" AdvisorType="ADVISOR_CONQUEST" Name="LOC_CIVILIZATION_UNIT_WHITE_WALKER_II_NAME" Description="LOC_CIVILIZATION_UNIT_WHITE_WALKER_II_DESCRIPTION" TraitType="TRAIT_CIVILIZATION_UNIT_WHITE_WALKER" BuildCharges="2" PrereqTech="TECH_SWORN_SWORDS"/>
-		<Row UnitType="UNIT_WHITE_WALKER_THROWER" Cost="35" BaseMoves="2" BaseSightRange="2" ZoneOfControl="false" Domain="DOMAIN_LAND" Combat="25" RangedCombat="35" Range="1" FormationClass="FORMATION_CLASS_LAND_COMBAT" PopulationCost="1" PromotionClass="PROMOTION_CLASS_RANGED" AdvisorType="ADVISOR_CONQUEST" Name="LOC_CIVILIZATION_UNIT_WHITE_WALKER_THROWER_NAME" Description="LOC_CIVILIZATION_UNIT_WHITE_WALKER_THROWER_DESCRIPTION" TraitType="TRAIT_CIVILIZATION_UNIT_WHITE_WALKER_THROWER" BuildCharges="1"/>
-		<Row UnitType="UNIT_WHITE_WALKER_THROWER_II" Cost="150" BaseMoves="2" BaseSightRange="3" ZoneOfControl="false" Domain="DOMAIN_LAND" Combat="50" RangedCombat="75" Range="2" FormationClass="FORMATION_CLASS_LAND_COMBAT" PopulationCost="1" PromotionClass="PROMOTION_CLASS_RANGED" AdvisorType="ADVISOR_CONQUEST" Name="LOC_CIVILIZATION_UNIT_WHITE_WALKER_THROWER_II_NAME" Description="LOC_CIVILIZATION_UNIT_WHITE_WALKER_THROWER_II_DESCRIPTION" TraitType="TRAIT_CIVILIZATION_UNIT_WHITE_WALKER_THROWER" BuildCharges="2" PrereqTech="TECH_HEAVY_SIEGE_TACTICS"/>
+		<Row UnitType="UNIT_WHITE_WALKER" Cost="40" BaseMoves="2" BaseSightRange="2" ZoneOfControl="true" Domain="DOMAIN_LAND" Combat="35" FormationClass="FORMATION_CLASS_LAND_COMBAT" PopulationCost="1" PromotionClass="PROMOTION_CLASS_MELEE" AdvisorType="ADVISOR_CONQUEST" Name="LOC_CIVILIZATION_UNIT_WHITE_WALKER_NAME" Description="LOC_CIVILIZATION_UNIT_WHITE_WALKER_DESCRIPTION" TraitType="TRAIT_CIVILIZATION_UNIT_WHITE_WALKER" BuildCharges="100"/>
+		<Row UnitType="UNIT_WHITE_WALKER_II" Cost="150" BaseMoves="2" BaseSightRange="2" ZoneOfControl="true" Domain="DOMAIN_LAND" Combat="70" FormationClass="FORMATION_CLASS_LAND_COMBAT" PopulationCost="1" PromotionClass="PROMOTION_CLASS_MELEE" AdvisorType="ADVISOR_CONQUEST" Name="LOC_CIVILIZATION_UNIT_WHITE_WALKER_II_NAME" Description="LOC_CIVILIZATION_UNIT_WHITE_WALKER_II_DESCRIPTION" TraitType="TRAIT_CIVILIZATION_UNIT_WHITE_WALKER" BuildCharges="200" PrereqTech="TECH_SWORN_SWORDS"/>
+		<Row UnitType="UNIT_WHITE_WALKER_THROWER" Cost="35" BaseMoves="2" BaseSightRange="2" ZoneOfControl="false" Domain="DOMAIN_LAND" Combat="25" RangedCombat="35" Range="1" FormationClass="FORMATION_CLASS_LAND_COMBAT" PopulationCost="1" PromotionClass="PROMOTION_CLASS_RANGED" AdvisorType="ADVISOR_CONQUEST" Name="LOC_CIVILIZATION_UNIT_WHITE_WALKER_THROWER_NAME" Description="LOC_CIVILIZATION_UNIT_WHITE_WALKER_THROWER_DESCRIPTION" TraitType="TRAIT_CIVILIZATION_UNIT_WHITE_WALKER_THROWER" BuildCharges="100"/>
+		<Row UnitType="UNIT_WHITE_WALKER_THROWER_II" Cost="150" BaseMoves="2" BaseSightRange="3" ZoneOfControl="false" Domain="DOMAIN_LAND" Combat="50" RangedCombat="75" Range="2" FormationClass="FORMATION_CLASS_LAND_COMBAT" PopulationCost="1" PromotionClass="PROMOTION_CLASS_RANGED" AdvisorType="ADVISOR_CONQUEST" Name="LOC_CIVILIZATION_UNIT_WHITE_WALKER_THROWER_II_NAME" Description="LOC_CIVILIZATION_UNIT_WHITE_WALKER_THROWER_II_DESCRIPTION" TraitType="TRAIT_CIVILIZATION_UNIT_WHITE_WALKER_THROWER" BuildCharges="200" PrereqTech="TECH_HEAVY_SIEGE_TACTICS"/>
 		<Row UnitType="UNIT_UND_SETTLER" BaseMoves="2" Cost="-1" AdvisorType="ADVISOR_GENERIC" BaseSightRange="3" ZoneOfControl="false" Domain="DOMAIN_LAND" FormationClass="FORMATION_CLASS_CIVILIAN" FoundCity="true" PopulationCost="1" PrereqPopulation="999" Name="LOC_CIVILIZATION_UNIT_UND_SETTLER_NAME" Description="LOC_CIVILIZATION_UND_SETTLER_DESCRIPTION" CanCapture="False" CostProgressionModel="COST_PROGRESSION_PREVIOUS_COPIES" CostProgressionParam1="20" PurchaseYield="YIELD_GOLD" PseudoYieldType="PSEUDOYIELD_UNIT_SETTLER" TraitType="TRAIT_CIVILIZATION_UNIT_FOREIGN_UNITS" ObsoleteCivic="CIVIC_CODE_OF_LAWS"/>
 		<Row UnitType="UNIT_MOUNTED_WW" BaseMoves="4" Cost="85" AdvisorType="ADVISOR_CONQUEST" BaseSightRange="2" ZoneOfControl="true" Domain="DOMAIN_LAND" Combat="45"  PopulationCost="2"  FormationClass="FORMATION_CLASS_LAND_COMBAT" Name="LOC_CIVILIZATION_UNIT_MOUNTED_WW_NAME" Description="LOC_CIVILIZATION_UNIT_MOUNTED_WW_DESCRIPTION" PurchaseYield="YIELD_GOLD" PromotionClass="PROMOTION_CLASS_HEAVY_CAVALRY" MandatoryObsoleteTech="TECH_CHIVALRY" TraitType="TRAIT_CIVILIZATION_UNIT_MOUNTED_WW" PrereqTech="TECH_HORSEBACK_RIDING"/>
 		<Row UnitType="UNIT_MOUNTED_WW_II" BaseMoves="5" Cost="220" AdvisorType="ADVISOR_CONQUEST" BaseSightRange="2" ZoneOfControl="true" Domain="DOMAIN_LAND" Combat="80"   PopulationCost="2" FormationClass="FORMATION_CLASS_LAND_COMBAT" Name="LOC_CIVILIZATION_UNIT_MOUNTED_WW_II_NAME" Description="LOC_CIVILIZATION_UNIT_MOUNTED_WW_II_DESCRIPTION" PurchaseYield="YIELD_GOLD" PromotionClass="PROMOTION_CLASS_HEAVY_CAVALRY" TraitType="TRAIT_CIVILIZATION_UNIT_MOUNTED_WW" PrereqTech="TECH_CHIVALRY"/>
@@ -689,49 +699,36 @@
 			<CollectionType>COLLECTION_OWNER</CollectionType>
 			<EffectType>EFFECT_ADJUST_CITY_POPULATION</EffectType>
 		</Row>
+
+		<Row>
+			<ModifierType>WW_DYNMOD_SNOW_PURCHASE_FREE</ModifierType>
+			<CollectionType>COLLECTION_PLAYER_CITIES</CollectionType>
+			<EffectType>EFFECT_ADJUST_PLOT_PURCHASE_COST_TERRAIN</EffectType>
+		</Row>
 	</DynamicModifiers>
 
 	<Modifiers>
 		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_PRODUCTION</ModifierId>
+			<ModifierId>TRAIT_WW_INCREASED_COLD_PRODUCTION</ModifierId>
 			<ModifierType>MODIFIER_PLAYER_ADJUST_PLOT_YIELD</ModifierType>
-			<SubjectRequirementSetId>PLOT_HAS_SNOW_REQUIREMENTS_1</SubjectRequirementSetId>
+			<SubjectRequirementSetId>REQSET_PLOT_IS_COLD</SubjectRequirementSetId>
 		</Row>
 		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_HILLS_PRODUCTION</ModifierId>
+			<ModifierId>TRAIT_WW_INCREASED_COLD_SCIENCE</ModifierId>
 			<ModifierType>MODIFIER_PLAYER_ADJUST_PLOT_YIELD</ModifierType>
-			<SubjectRequirementSetId>PLOT_HAS_SNOW_HILLS_REQUIREMENTS_1</SubjectRequirementSetId>
+			<SubjectRequirementSetId>REQSET_PLOT_IS_COLD</SubjectRequirementSetId>
 		</Row>
 		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_SCIENCE</ModifierId>
+			<ModifierId>TRAIT_WW_INCREASED_COLD_CULTURE</ModifierId>
 			<ModifierType>MODIFIER_PLAYER_ADJUST_PLOT_YIELD</ModifierType>
-			<SubjectRequirementSetId>PLOT_HAS_SNOW_REQUIREMENTS_1</SubjectRequirementSetId>
+			<SubjectRequirementSetId>REQSET_PLOT_IS_COLD</SubjectRequirementSetId>
 		</Row>
 		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_HILLS_SCIENCE</ModifierId>
+			<ModifierId>TRAIT_WW_INCREASED_COLD_FOOD</ModifierId>
 			<ModifierType>MODIFIER_PLAYER_ADJUST_PLOT_YIELD</ModifierType>
-			<SubjectRequirementSetId>PLOT_HAS_SNOW_HILLS_REQUIREMENTS_1</SubjectRequirementSetId>
+			<SubjectRequirementSetId>REQSET_PLOT_IS_COLD</SubjectRequirementSetId>
 		</Row>
-		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_CULTURE</ModifierId>
-			<ModifierType>MODIFIER_PLAYER_ADJUST_PLOT_YIELD</ModifierType>
-			<SubjectRequirementSetId>PLOT_HAS_SNOW_REQUIREMENTS_1</SubjectRequirementSetId>
-		</Row>
-		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_HILLS_CULTURE</ModifierId>
-			<ModifierType>MODIFIER_PLAYER_ADJUST_PLOT_YIELD</ModifierType>
-			<SubjectRequirementSetId>PLOT_HAS_SNOW_HILLS_REQUIREMENTS_1</SubjectRequirementSetId>
-		</Row>
-		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_FOOD</ModifierId>
-			<ModifierType>MODIFIER_PLAYER_ADJUST_PLOT_YIELD</ModifierType>
-			<SubjectRequirementSetId>PLOT_HAS_SNOW_REQUIREMENTS_1</SubjectRequirementSetId>
-		</Row>
-		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_HILLS_FOOD</ModifierId>
-			<ModifierType>MODIFIER_PLAYER_ADJUST_PLOT_YIELD</ModifierType>
-			<SubjectRequirementSetId>PLOT_HAS_SNOW_HILLS_REQUIREMENTS_1</SubjectRequirementSetId>
-		</Row>
+
 		<Row>
 			<ModifierId>TRAIT_NO_GROWTH</ModifierId>
 			<ModifierType>MODIFIER_PLAYER_CITIES_ADJUST_CITY_GROWTH</ModifierType>
@@ -746,6 +743,22 @@
 			<ModifierId>TRAIT_LEADER_GRANT_ICE</ModifierId>
 			<ModifierType>MODIFIER_PLAYER_ADJUST_FREE_RESOURCE_IMPORT</ModifierType>
 		</Row>
+		<Row>
+			<ModifierId>TRAIT_LEADER_REDUCED_TILES</ModifierId>
+			<ModifierType>WW_DYNMOD_SNOW_PURCHASE_FREE</ModifierType>
+		</Row>
+		<!-- <Row>
+			<ModifierId>TRAIT_LEADER_REDUCED_TILES</ModifierId>
+			<ModifierType>WW_DYNMOD_SNOW_PURCHASE_FREE</ModifierType>
+		</Row>
+		<Row>
+			<ModifierId>TRAIT_LEADER_REDUCED_TILES</ModifierId>
+			<ModifierType>WW_DYNMOD_SNOW_PURCHASE_FREE</ModifierType>
+		</Row>
+		<Row>
+			<ModifierId>TRAIT_LEADER_REDUCED_TILES</ModifierId>
+			<ModifierType>WW_DYNMOD_SNOW_PURCHASE_FREE</ModifierType>
+		</Row> -->
 
 		<Row>
 			<ModifierId>RAISE_COMBAT_UNITS_AS_WIGHTS</ModifierId>
@@ -859,92 +872,49 @@
 	<ModifierArguments>
 
 		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_PRODUCTION</ModifierId>
+			<ModifierId>TRAIT_WW_INCREASED_COLD_PRODUCTION</ModifierId>
 			<Name>YieldType</Name>
 			<Value>YIELD_PRODUCTION</Value>
 		</Row>
 		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_PRODUCTION</ModifierId>
+			<ModifierId>TRAIT_WW_INCREASED_COLD_PRODUCTION</ModifierId>
 			<Name>Amount</Name>
 			<Value>3</Value>
 		</Row>
 
 		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_HILLS_PRODUCTION</ModifierId>
-			<Name>YieldType</Name>
-			<Value>YIELD_PRODUCTION</Value>
-		</Row>
-		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_HILLS_PRODUCTION</ModifierId>
-			<Name>Amount</Name>
-			<Value>3</Value>
-		</Row>
-
-		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_SCIENCE</ModifierId>
+			<ModifierId>TRAIT_WW_INCREASED_COLD_SCIENCE</ModifierId>
 			<Name>YieldType</Name>
 			<Value>YIELD_SCIENCE</Value>
 		</Row>
 		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_SCIENCE</ModifierId>
+			<ModifierId>TRAIT_WW_INCREASED_COLD_SCIENCE</ModifierId>
 			<Name>Amount</Name>
 			<Value>1</Value>
 		</Row>
 
 		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_HILLS_SCIENCE</ModifierId>
-			<Name>YieldType</Name>
-			<Value>YIELD_SCIENCE</Value>
-		</Row>
-		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_HILLS_SCIENCE</ModifierId>
-			<Name>Amount</Name>
-			<Value>1</Value>
-		</Row>
-
-		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_CULTURE</ModifierId>
+			<ModifierId>TRAIT_WW_INCREASED_COLD_CULTURE</ModifierId>
 			<Name>YieldType</Name>
 			<Value>YIELD_CULTURE</Value>
 		</Row>
 		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_CULTURE</ModifierId>
+			<ModifierId>TRAIT_WW_INCREASED_COLD_CULTURE</ModifierId>
 			<Name>Amount</Name>
 			<Value>1</Value>
 		</Row>
 
 		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_HILLS_CULTURE</ModifierId>
-			<Name>YieldType</Name>
-			<Value>YIELD_CULTURE</Value>
-		</Row>
-		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_HILLS_CULTURE</ModifierId>
-			<Name>Amount</Name>
-			<Value>1</Value>
-		</Row>
-
-		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_FOOD</ModifierId>
+			<ModifierId>TRAIT_WW_INCREASED_COLD_FOOD</ModifierId>
 			<Name>YieldType</Name>
 			<Value>YIELD_FOOD</Value>
 		</Row>
 		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_FOOD</ModifierId>
+			<ModifierId>TRAIT_WW_INCREASED_COLD_FOOD</ModifierId>
 			<Name>Amount</Name>
 			<Value>3</Value>
 		</Row>
 
-		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_HILLS_FOOD</ModifierId>
-			<Name>YieldType</Name>
-			<Value>YIELD_FOOD</Value>
-		</Row>
-		<Row>
-			<ModifierId>TRAIT_WW_INCREASED_SNOW_HILLS_FOOD</ModifierId>
-			<Name>Amount</Name>
-			<Value>3</Value>
-		</Row>
 
 		<Row>
 			<ModifierId>TRAIT_NO_GROWTH</ModifierId>
@@ -1230,6 +1200,50 @@
 			<Name>PromotionClass</Name>
 			<Value>PROMOTION_CLASS_WIGHT</Value>
 		</Row>
+
+		<Row>
+			<ModifierId>TRAIT_LEADER_REDUCED_TILES</ModifierId>
+			<Name>Amount</Name>
+			<Value>-90</Value>
+		</Row>
+		<Row>
+			<ModifierId>TRAIT_LEADER_REDUCED_TILES</ModifierId>
+			<Name>TerrainType</Name>
+			<Value>TERRAIN_TUNDRA</Value>
+		</Row>
+
+		<!-- <Row>
+			<ModifierId>TRAIT_LEADER_REDUCED_TILES</ModifierId>
+			<Name>Amount</Name>
+			<Value>-90</Value>
+		</Row>
+		<Row>
+			<ModifierId>TRAIT_LEADER_REDUCED_TILES</ModifierId>
+			<Name>TerrainType</Name>
+			<Value>TERRAIN_TUNDRA_HILLS</Value>
+		</Row>
+
+		<Row>
+			<ModifierId>TRAIT_LEADER_REDUCED_TILES</ModifierId>
+			<Name>Amount</Name>
+			<Value>-90</Value>
+		</Row>
+		<Row>
+			<ModifierId>TRAIT_LEADER_REDUCED_TILES</ModifierId>
+			<Name>TerrainType</Name>
+			<Value>TERRAIN_SNOW</Value>
+		</Row>
+
+		<Row>
+			<ModifierId>TRAIT_LEADER_REDUCED_TILES</ModifierId>
+			<Name>Amount</Name>
+			<Value>-90</Value>
+		</Row>
+		<Row>
+			<ModifierId>TRAIT_LEADER_REDUCED_TILES</ModifierId>
+			<Name>TerrainType</Name>
+			<Value>TERRAIN_SNOW_HILLS</Value>
+		</Row> -->
 	</ModifierArguments>
 
 	<ModifierStrings>
@@ -1251,6 +1265,10 @@
 		</Row>
 		<Row>
 			<RequirementSetId>UNIT_IS_WIGHT</RequirementSetId>
+			<RequirementSetType>REQUIREMENTSET_TEST_ANY</RequirementSetType>
+		</Row>
+		<Row>
+			<RequirementSetId>REQSET_PLOT_IS_COLD</RequirementSetId>
 			<RequirementSetType>REQUIREMENTSET_TEST_ANY</RequirementSetType>
 		</Row>
 	</RequirementSets>
@@ -1275,6 +1293,26 @@
 			<RequirementSetId>UNIT_IS_WIGHT</RequirementSetId>
 			<RequirementId>REQUIREMENT_UNIT_IS_WIGHT_II</RequirementId>
 		</Row>
+		<Row>
+			<RequirementSetId>REQSET_PLOT_IS_COLD</RequirementSetId>
+			<RequirementId>REQ_PLOT_HAS_WINTERIZED_PROPERTY</RequirementId>
+		</Row>
+		<Row>
+			<RequirementSetId>REQSET_PLOT_IS_COLD</RequirementSetId>
+			<RequirementId>REQ_PLOT_HAS_SNOW</RequirementId>
+		</Row>
+		<Row>
+			<RequirementSetId>REQSET_PLOT_IS_COLD</RequirementSetId>
+			<RequirementId>REQ_PLOT_HAS_SNOW_HILLS</RequirementId>
+		</Row>
+		<Row>
+			<RequirementSetId>REQSET_PLOT_IS_COLD</RequirementSetId>
+			<RequirementId>REQ_PLOT_HAS_TUNDRA</RequirementId>
+		</Row>
+		<Row>
+			<RequirementSetId>REQSET_PLOT_IS_COLD</RequirementSetId>
+			<RequirementId>REQ_PLOT_HAS_TUNDRA_HILLS</RequirementId>
+		</Row>
 	</RequirementSetRequirements>
 	<Requirements>
 		<Row>
@@ -1294,6 +1332,28 @@
 			<RequirementId>REQUIREMENT_UNIT_IS_WIGHT_II</RequirementId>
 			<RequirementType>REQUIREMENT_UNIT_TYPE_MATCHES</RequirementType>
 		</Row>
+
+		<Row>
+			<RequirementId>REQ_PLOT_HAS_WINTERIZED_PROPERTY</RequirementId>
+			<RequirementType>REQUIREMENT_PLOT_PROPERTY_EQUALS</RequirementType>
+		</Row>
+		<Row>
+			<RequirementId>REQ_PLOT_HAS_SNOW</RequirementId>
+			<RequirementType>REQUIREMENT_PLOT_TERRAIN_TYPE_MATCHES</RequirementType>
+		</Row>
+		<Row>
+			<RequirementId>REQ_PLOT_HAS_SNOW_HILLS</RequirementId>
+			<RequirementType>REQUIREMENT_PLOT_TERRAIN_TYPE_MATCHES</RequirementType>
+		</Row>
+		<Row>
+			<RequirementId>REQ_PLOT_HAS_TUNDRA</RequirementId>
+			<RequirementType>REQUIREMENT_PLOT_TERRAIN_TYPE_MATCHES</RequirementType>
+		</Row>
+		<Row>
+			<RequirementId>REQ_PLOT_HAS_TUNDRA_HILLS</RequirementId>
+			<RequirementType>REQUIREMENT_PLOT_TERRAIN_TYPE_MATCHES</RequirementType>
+		</Row>
+
 	</Requirements>
 	<RequirementArguments>
 		<Row RequirementId="REQUIRES_PLAYER_IS_NOT_NIGHTKING" Name="LeaderType" Value="LEADER_NIGHTKING"/>
@@ -1307,6 +1367,37 @@
 			<RequirementId>REQUIREMENT_UNIT_IS_WIGHT_II</RequirementId>
 			<Name>UnitType</Name>
 			<Value>UNIT_WIGHT_II</Value>
+		</Row>
+
+		<Row>
+			<RequirementId>REQ_PLOT_HAS_WINTERIZED_PROPERTY</RequirementId>
+			<Name>PropertyName</Name>
+			<Value>IS_WINTERIZED</Value>
+		</Row>
+		<Row>
+			<RequirementId>REQ_PLOT_HAS_WINTERIZED_PROPERTY</RequirementId>
+			<Name>PropertyMinimumValue</Name>
+			<Value>1</Value>
+		</Row>
+		<Row>
+			<RequirementId>REQ_PLOT_HAS_SNOW</RequirementId>
+			<Name>TerrainType</Name>
+			<Value>TERRAIN_SNOW</Value>
+		</Row>
+		<Row>
+			<RequirementId>REQ_PLOT_HAS_SNOW_HILLS</RequirementId>
+			<Name>TerrainType</Name>
+			<Value>TERRAIN_SNOW_HILLS</Value>
+		</Row>
+		<Row>
+			<RequirementId>REQ_PLOT_HAS_TUNDRA</RequirementId>
+			<Name>TerrainType</Name>
+			<Value>TERRAIN_TUNDRA</Value>
+		</Row>
+		<Row>
+			<RequirementId>REQ_PLOT_HAS_TUNDRA_HILLS</RequirementId>
+			<Name>TerrainType</Name>
+			<Value>TERRAIN_TUNDRA_HILLS</Value>
 		</Row>
 	</RequirementArguments>
 </GameInfo>
